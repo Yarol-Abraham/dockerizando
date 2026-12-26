@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  APP_NAME: mi-api               # disponible en todo el workflow
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,3 +24,23 @@ jobs:
 
       - name: Compilar y empaquetar
         run: ./mvnw -B package -DskipTests
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Revisando estilo... (corre al mismo tiempo que build)"
+
+  demo:
+    runs-on: ubuntu-latest
+    env:
+      AMBIENTE: dev              # solo en este job
+    steps:
+      - run: echo "$APP_NAME en $AMBIENTE"
+      - run: echo "$AMBIENTE"
+        env:
+          AMBIENTE: staging      # sobrescribe solo para este paso
+
+  reporte:
+    needs: [ build, lint, demo ]          # espera a que ambos terminen bien
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Todo salió bien ✅"
