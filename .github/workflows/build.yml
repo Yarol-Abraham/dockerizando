@@ -24,6 +24,13 @@ jobs:
 
       - name: Compilar y empaquetar
         run: ./mvnw -B package -DskipTests
+
+      - name: Guardar el .war
+        uses: actions/upload-artifact@v6
+        with:
+          name: mi-api-war          # nombre con el que aparecerá
+          path: target/*.war        # qué archivo(s) subir
+          retention-days: 7         # cuántos días se guarda
   lint:
     runs-on: ubuntu-latest
     steps:
