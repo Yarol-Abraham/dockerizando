@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: docker
+  datasource:
+    url: jdbc:postgresql://localhost:5432/midb
+    username: app
+    password: app123
+  jpa:
+    hibernate:
+      ddl-auto: update
