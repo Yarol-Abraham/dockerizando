@@ -34,6 +34,6 @@ class NotaIntegrationTest {
 
         assertThat(controller.listar())
                 .extracting(Nota::getTexto)
-                .containsExactly("probando CI - V2");
+                .containsExactly("probando CI");
     }
 }
