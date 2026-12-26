@@ -1,0 +1,22 @@
+name: Hola Mundo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # agrega un botón para correrlo manualmente
+
+jobs:
+  saludar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Saludo
+        run: echo "Hola, ${{ github.actor }} 👋"
+
+      - name: Info del contexto
+        run: |
+          echo "Rama: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Sistema del runner: ${{ runner.os }}"
+
+      - name: ¿Qué hay en la carpeta?
+        run: ls -la
