@@ -29,7 +29,7 @@ class NotaIntegrationTest {
     @Test
     void creaYListaNotas() {
         Nota nota = new Nota();
-        nota.setTexto("probando CI - V2");
+        nota.setTexto("probando CI");
         controller.crear(nota);
 
         assertThat(controller.listar())
