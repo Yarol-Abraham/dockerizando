@@ -29,11 +29,11 @@ class NotaIntegrationTest {
     @Test
     void creaYListaNotas() {
         Nota nota = new Nota();
-        nota.setTexto("probando CI");
+        nota.setTexto("probando CI - V2");
         controller.crear(nota);
 
         assertThat(controller.listar())
                 .extracting(Nota::getTexto)
-                .containsExactly("probando CI");
+                .containsExactly("probando CI - V2");
     }
 }
